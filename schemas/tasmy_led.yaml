@@ -1,0 +1,89 @@
+name: Taśmy LED
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Barwa światła:
+    required: true
+    hint: np. 3000K, 4000K, 6500K, RGB, RGBW
+    normalize:
+    - pattern: (\d{4})\s*[kK]\b
+      replace: \1K
+  Rodzaj diod:
+    required: true
+    hint: np. SMD 2835, SMD 5050, COB
+    normalize:
+    - pattern: smd\s*(\d+)
+      replace: SMD \1
+      flags: i
+    - pattern: cob
+      replace: COB
+      flags: i
+  Długość:
+    required: true
+    hint: np. 5 m, 10 m
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\b
+      replace: \1 mm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*cm\b
+      replace: \1 cm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*m\b
+      replace: \1 m
+      flags: i
+  Moc:
+    required: true
+    hint: np. 14,4 W/m, 20 W/m
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Ww]\s*/\s*m\b
+      replace: \1 W/m
+    - pattern: (\d+(?:[.,]\d+)?)\s*W(?:at(?:t?)?(?:[oó]w?)?)?\b
+      replace: \1 W
+      flags: i
+  Napięcie:
+    required: true
+    hint: np. 12 V, 24 V
+    aliases:
+    - Napięcie wejściowe
+    - Napięcie Wejściowe
+    - Napięcie zasilania
+    - Napięcie pracy
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*[Vv]
+      replace: \1-\2 V
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\b
+      replace: \1 V
+  Szerokość:
+    required: true
+    hint: np. 8 mm, 10 mm
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\b
+      replace: \1 mm
+      flags: i
+  Możliwość cięcia:
+    required: true
+    hint: np. co 50 mm, co 100 mm, tak, nie
+    normalize:
+    - pattern: co\s+(\d+(?:[.,]\d+)?)\s*mm
+      replace: co \1 mm
+      flags: i
+    - pattern: ^\s*tak\s*$
+      replace: tak
+      flags: i
+    - pattern: ^\s*nie\s*$
+      replace: nie
+      flags: i
+  Klasa szczelności:
+    required: true
+    hint: np. IP20, IP65, IP68
+    aliases:
+    - IP
+    - Stopień ochrony
+    normalize:
+    - pattern: ip\s*(\d+)
+      replace: IP\1
+      flags: i
+  Gwarancja:
+    required: true
+    hint: np. 2 lata, 3 lata
+    normalize: []

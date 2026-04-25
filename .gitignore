@@ -1,0 +1,33 @@
+# local config (contains WooCommerce API keys)
+config.yaml
+
+# python
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+
+# auto-generated backups (never commit)
+backups/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# AI assistant rules
+CLAUDE.md
+.claude/
+
+# old marketing readme replaced by README.md
+README.txt
+
+# logs
+*.log

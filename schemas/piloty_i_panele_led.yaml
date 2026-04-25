@@ -1,0 +1,83 @@
+name: Piloty i panele LED
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Rodzaj:
+    required: true
+    hint: np. pilot, panel dotykowy, ściemniacz
+    aliases:
+    - Typ urządzenia
+    normalize: []
+  Model:
+    required: true
+    hint: np. MiBoxer B4, RF 24-przyciskowy
+    normalize: []
+  Typ obsługiwanych LED:
+    required: true
+    multiple: true
+    hint: np. jednokolorowe, RGB, RGBW, CCT
+    normalize: []
+  Komunikacja:
+    required: true
+    hint: np. RF 2.4GHz, Zigbee, Wi-Fi, Bluetooth
+    normalize:
+    - pattern: wi.?fi
+      replace: Wi-Fi
+      flags: i
+    - pattern: zigbee
+      replace: Zigbee
+      flags: i
+    - pattern: bluetooth
+      replace: Bluetooth
+      flags: i
+    - pattern: rf\s*(2\.4\s*ghz)?
+      replace: RF 2.4GHz
+      flags: i
+    - pattern: radiowo\s*\(?2[,.]4\s*GHz\)?
+      replace: RF 2.4GHz
+      flags: i
+  Zasięg:
+    required: true
+    hint: np. 30 m
+    normalize:
+    - pattern: (?:do\s+)?(\d+(?:[.,]\d+)?)\s*metr[óo]w?
+      replace: \1 m
+      flags: i
+    - pattern: (?:max\.?\s+)?(?:do\s+)?(\d+(?:[.,]\d+)?)\s*m\b
+      replace: \1 m
+      flags: i
+  Ilość obsługiwanych stref:
+    required: true
+    hint: np. 1, 4, 8
+    normalize: []
+  Kolor:
+    required: true
+    hint: np. biały, czarny, srebrny
+    normalize: []
+  Zasilanie:
+    required: true
+    hint: np. bateria AAA, 3V CR2032, USB
+    normalize:
+    - pattern: aaa
+      replace: AAA
+      flags: i
+    - pattern: aa\b
+      replace: AA
+      flags: i
+  Wymiary:
+    required: true
+    hint: np. 120 x 60 x 15 mm
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm
+      replace: \1 x \2 x \3 mm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm
+      replace: \1 x \2 x \3 mm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm
+      replace: \1 x \2 mm
+      flags: i
+  Gwarancja:
+    required: true
+    hint: np. 2 lata
+    normalize: []

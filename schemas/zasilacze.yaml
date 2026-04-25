@@ -1,0 +1,82 @@
+name: Zasilacze
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Rodzaj:
+    required: true
+    hint: np. wtyczkowy, modułowy, hermetyczny, do puszki, na szynę DIN
+    normalize: []
+  Producent:
+    required: true
+    hint: np. Mean Well, Hibot
+    normalize: []
+  Moc:
+    required: true
+    hint: np. 30 W, 60 W, 100 W
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*W(?:at(?:t?)?(?:[oó]w?)?)?\b
+      replace: \1 W
+      flags: i
+  Napięcie wyjściowe:
+    required: true
+    hint: np. 12 V, 24 V
+    aliases:
+    - Napięcie wyjście
+    - Napięcie wyjściowe DC
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*[Vv]
+      replace: \1-\2 V
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\b
+      replace: \1 V
+  Napięcie wejściowe:
+    required: true
+    hint: np. 230 V AC, 100-240 V AC
+    aliases:
+    - Napięcie wejście
+    - Napięcie wejściowe AC
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*[Vv]\s*(ac)?
+      replace: \1-\2 V AC
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\s*(ac)\b
+      replace: \1 V AC
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\b
+      replace: \1 V
+      flags: i
+  Prąd wyjścia:
+    required: true
+    hint: np. 2 A, 5 A, 8.5 A
+    aliases:
+    - Prąd wyjściowy
+    - Prąd wyjście
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Aa]\b
+      replace: \1 A
+  Klasa szczelności:
+    required: true
+    hint: np. IP20, IP65, IP67
+    aliases:
+    - IP
+    - Stopień ochrony
+    normalize:
+    - pattern: ip\s*(\d+)
+      replace: IP\1
+      flags: i
+  Wymiary:
+    required: true
+    hint: np. 200 x 30 x 22 mm
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm
+      replace: \1 x \2 x \3 mm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm
+      replace: \1 x \2 x \3 mm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm
+      replace: \1 x \2 mm
+      flags: i
+  Gwarancja:
+    required: true
+    hint: np. 2 lata, 3 lata
+    normalize: []

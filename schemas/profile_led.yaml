@@ -1,0 +1,48 @@
+name: Profile LED
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Rodzaj:
+    required: true
+    hint: np. natynkowy, wpuszczany, narożny, sufitowy
+    normalize: []
+  Zastosowanie:
+    required: true
+    multiple: true
+    hint: np. natynkowe, wpuszczane, narożne
+    normalize: []
+  Długość:
+    required: true
+    hint: np. 1 m, 2 m, 200 cm
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\b
+      replace: \1 mm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*cm\b
+      replace: \1 cm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*m\b
+      replace: \1 m
+      flags: i
+  Maksymalna szerokość LED:
+    required: true
+    hint: np. 8 mm, 10 mm, 12 mm
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\b
+      replace: \1 mm
+      flags: i
+  Materiał:
+    required: true
+    hint: np. aluminium, stal
+    normalize:
+    - pattern: alumini?u?m
+      replace: aluminium
+      flags: i
+  Kolor:
+    required: true
+    hint: np. srebrny, czarny, biały
+    normalize: []
+  Producent:
+    required: true
+    hint: np. Nazwa producenta
+    normalize: []

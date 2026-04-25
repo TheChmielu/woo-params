@@ -1,0 +1,53 @@
+name: Przewody do LED
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Długość:
+    required: true
+    hint: np. 1 m, 5 m, 10 m
+    aliases:
+    - Długość przewodu
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*m\b(?!\s*m)
+      replace: \1 m
+      flags: i
+  Przekrój żyły:
+    required: true
+    hint: np. 0.35 mm², 0.5 mm², 1 mm²
+    aliases:
+    - Przekrój żył
+    - Przekrój
+    - Przekrój przewodu
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\s*2\b
+      replace: \1 mm²
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm²
+      replace: \1 mm²
+      flags: i
+  Liczba żył:
+    required: true
+    hint: np. 2, 3, 4, 5
+    aliases:
+    - Ilość żył
+    normalize: []
+  Typ obsługiwanych LED:
+    required: true
+    hint: np. jednokolorowe, RGB, RGBW, CCT
+    aliases:
+    - Typ LED
+    - Obsługiwane LED
+    normalize:
+    - pattern: rgb\s*w\b
+      replace: RGBW
+      flags: i
+    - pattern: \brgb\b
+      replace: RGB
+      flags: i
+    - pattern: \bcct\b
+      replace: CCT
+      flags: i
+  Materiał:
+    required: true
+    hint: np. miedź, CCA, aluminium
+    normalize: []

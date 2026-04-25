@@ -1,0 +1,5 @@
+woocommerce:
+  url: "https://twoj-sklep.pl"
+  consumer_key: "ck_..."
+  consumer_secret: "cs_..."
+  verify_ssl: true

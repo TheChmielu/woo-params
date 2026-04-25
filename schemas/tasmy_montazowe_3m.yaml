@@ -1,0 +1,50 @@
+name: Taśmy montażowe 3M
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Producent:
+    required: true
+    hint: np. 3M, Tesa
+    normalize: []
+  Szerokość:
+    required: true
+    hint: np. 12 mm, 19 mm, 25 mm
+    aliases:
+    - Szerokość taśmy
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\b
+      replace: \1 mm
+      flags: i
+  Długość:
+    required: true
+    hint: np. 1 m, 5 m, 10 m
+    aliases:
+    - Długość rolki
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*m\b(?!\s*m)
+      replace: \1 m
+      flags: i
+  Grubość:
+    required: true
+    hint: np. 0.8 mm, 1.1 mm
+    aliases:
+    - Grubość taśmy
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\b
+      replace: \1 mm
+      flags: i
+  Rodzaj:
+    required: true
+    hint: np. dwustronna, jednostronna, piankowa
+    normalize: []
+  Kolor:
+    required: true
+    hint: np. biały, czarny, szary, transparentny
+    normalize: []
+  Klej:
+    required: true
+    hint: np. akrylowy, gumowy, silikonowy
+    aliases:
+    - Rodzaj kleju
+    - Typ kleju
+    normalize: []

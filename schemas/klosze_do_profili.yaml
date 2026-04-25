@@ -1,0 +1,40 @@
+name: Klosze do profili
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Transparentność:
+    required: true
+    hint: np. transparentny, mleczny, opalowy
+    normalize: []
+  Kolor:
+    required: true
+    hint: np. transparentny, biały, mleczny
+    normalize: []
+  Długość:
+    required: true
+    hint: np. 1 m, 2 m, 200 cm
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\b
+      replace: \1 mm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*cm\b
+      replace: \1 cm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*m\b
+      replace: \1 m
+      flags: i
+  Materiał:
+    required: true
+    hint: np. PC, PMMA, poliwęglan
+    normalize:
+    - pattern: poli.?węglan
+      replace: poliwęglan
+      flags: i
+  Sposób montażu:
+    required: true
+    hint: np. wciskany, wkręcany, zatrzaskowy
+    normalize: []
+  Producent:
+    required: true
+    hint: np. Nazwa producenta
+    normalize: []

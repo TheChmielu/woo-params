@@ -1,0 +1,89 @@
+name: Sterowniki i ściemniacze LED
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Model:
+    required: true
+    hint: np. TREP-06, MiBoxer WL5
+    normalize: []
+  Typ obsługiwanych LED:
+    required: true
+    multiple: true
+    hint: np. jednobarwne, RGB, RGBW, CCT
+    normalize: []
+  Napięcie wejściowe:
+    required: true
+    hint: np. 12 V, 24 V, 12-24 V
+    aliases:
+    - Napięcie
+    - Napięcie pracy
+    - Napięcie Wejściowe
+    - Napięcie zasilania
+    - Napięcie Zasilania
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*[Vv]
+      replace: \1-\2 V
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\b
+      replace: \1 V
+  Komunikacja:
+    required: true
+    multiple: true
+    hint: np. Wi-Fi, Zigbee, RF 2.4GHz, Bluetooth
+    normalize:
+    - pattern: wi.?fi
+      replace: Wi-Fi
+      flags: i
+    - pattern: zigbee
+      replace: Zigbee
+      flags: i
+    - pattern: bluetooth
+      replace: Bluetooth
+      flags: i
+    - pattern: rf\s*(2\.4\s*ghz)?
+      replace: RF 2.4GHz
+      flags: i
+  Kompatybilność z aplikacjami:
+    required: true
+    multiple: true
+    hint: np. Tuya, Mi Home, eWeLink
+    normalize: []
+  Zasięg:
+    required: true
+    hint: np. 30 m
+    aliases:
+    - Maksymalny Zasięg
+    - Maksymalny zasięg
+    normalize:
+    - pattern: (?:do\s+)?(\d+(?:[.,]\d+)?)\s*metr[óo]w?
+      replace: \1 m
+      flags: i
+    - pattern: (?:max\.?\s+)?(?:do\s+)?(\d+(?:[.,]\d+)?)\s*m\b
+      replace: \1 m
+      flags: i
+  Klasa szczelności:
+    required: true
+    hint: np. IP20, IP65
+    aliases:
+    - IP
+    - Stopień ochrony
+    normalize:
+    - pattern: ip\s*(\d+)
+      replace: IP\1
+      flags: i
+  Wymiary:
+    required: true
+    hint: np. 100 x 50 x 25 mm
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm
+      replace: \1 x \2 x \3 mm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm
+      replace: \1 x \2 x \3 mm
+      flags: i
+    - pattern: (\d+(?:[.,]\d+)?)\s*mm\s*[x×X]\s*(\d+(?:[.,]\d+)?)\s*mm
+      replace: \1 x \2 mm
+      flags: i
+  Gwarancja:
+    required: true
+    hint: np. 2 lata, 3 lata
+    normalize: []

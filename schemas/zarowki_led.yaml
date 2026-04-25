@@ -1,0 +1,108 @@
+name: Żarówki LED
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Model:
+    required: true
+    hint: np. Philips CorePro, Osram Star
+    normalize: []
+  Producent:
+    required: true
+    hint: np. Philips, Osram
+    normalize: []
+  Gwint:
+    required: true
+    hint: np. E27, E14, GU10, GU5.3
+    normalize:
+    - pattern: e\s*27\b
+      replace: E27
+      flags: i
+    - pattern: e\s*14\b
+      replace: E14
+      flags: i
+    - pattern: gu\s*10\b
+      replace: GU10
+      flags: i
+    - pattern: gu\s*5[.,]?3\b
+      replace: GU5.3
+      flags: i
+  Klasa energetyczna:
+    required: true
+    hint: np. A++, A+, A, B
+    normalize:
+    - pattern: a\s*\+\s*\+
+      replace: A++
+      flags: i
+    - pattern: a\s*\+
+      replace: A+
+      flags: i
+    - pattern: ^a$
+      replace: A
+      flags: i
+  Moc:
+    required: true
+    hint: np. 8 W, 12 W
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*W(?:at(?:t?)?(?:[oó]w?)?)?\b
+      replace: \1 W
+      flags: i
+  Barwa światła:
+    required: true
+    hint: np. 2700K, 4000K, 6500K
+    normalize:
+    - pattern: (\d{4})\s*[kK]\b
+      replace: \1K
+  Jasność (lm):
+    required: true
+    hint: np. 800 lm, 1200 lm
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*lm\b
+      replace: \1 lm
+      flags: i
+  Napięcie wejściowe:
+    required: true
+    hint: np. 230 V, 220-240 V
+    aliases:
+    - Napięcie
+    - Napięcie zasilania
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*[Vv]
+      replace: \1-\2 V
+    - pattern: (\d+(?:[.,]\d+)?)\s*[Vv]\b
+      replace: \1 V
+  CRI:
+    required: true
+    hint: np. Ra80, Ra90
+    normalize:
+    - pattern: '[Rr][Aa]\s*(\d+)'
+      replace: Ra\1
+    - pattern: (\d+)\s*[Rr][Aa]
+      replace: Ra\1
+    - pattern: ^(\d+)$
+      replace: Ra\1
+  Kąt świecenia:
+    required: true
+    hint: np. 120°, 180°, 360°
+    aliases:
+    - Kąt Świecenia
+    normalize:
+    - pattern: (\d+(?:[.,]\d+)?)\s*(?:°|deg\.?|stopni?)
+      replace: \1°
+      flags: i
+  Komunikacja:
+    required: true
+    hint: np. Wi-Fi, Zigbee, Bluetooth, brak
+    normalize:
+    - pattern: wi.?fi
+      replace: Wi-Fi
+      flags: i
+    - pattern: zigbee
+      replace: Zigbee
+      flags: i
+    - pattern: bluetooth
+      replace: Bluetooth
+      flags: i
+  Gwarancja:
+    required: true
+    hint: np. 2 lata, 3 lata
+    normalize: []

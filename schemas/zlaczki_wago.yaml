@@ -1,0 +1,64 @@
+name: Złączki WAGO
+woo_category_ids: []
+strict_attributes: true
+parameters:
+  Producent:
+    required: true
+    hint: np. WAGO
+    normalize:
+    - pattern: wago
+      replace: WAGO
+      flags: i
+  Seria:
+    required: true
+    hint: np. 221, 222, 2273
+    normalize: []
+  Ilość sztuk w opakowaniu:
+    required: true
+    hint: np. 10 szt, 50 szt, 100 szt
+    aliases:
+    - Sztuki w opakowaniu
+    - Opakowanie
+    - Ilość w opakowaniu
+    normalize:
+    - pattern: (\d+)\s*szt\.?
+      replace: \1 szt
+      flags: i
+    - pattern: (\d+)\s*pieces?
+      replace: \1 szt
+      flags: i
+    - pattern: ^(\d+)$
+      replace: \1 szt
+  Typ:
+    required: true
+    hint: np. 2-przewodowa, 3-przewodowa, szybkozłączka
+    aliases:
+    - Typ złączki
+    normalize: []
+  Ilość torów:
+    required: true
+    hint: np. 2, 3, 5
+    aliases:
+    - Liczba torów
+    - Tory
+    normalize:
+    - pattern: (\d+)\s*tor[óo]w?
+      replace: \1
+      flags: i
+  Ilość zacisków:
+    required: true
+    hint: np. 2, 3, 5
+    aliases:
+    - Liczba zacisków
+    - Zaciski
+    normalize:
+    - pattern: (\d+)\s*zacisk[óo]w?
+      replace: \1
+      flags: i
+  Montaż:
+    required: true
+    hint: np. na szynę DIN, przewlekany, bezpośredni
+    aliases:
+    - Sposób montażu
+    - Typ montażu
+    normalize: []

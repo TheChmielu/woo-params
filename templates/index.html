@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WooCommerce — Ujednolicenie Parametrów</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <span class="app-title">WooParams</span>
+    <nav class="breadcrumb" id="breadcrumb">
+      <span class="crumb active" data-view="categories">Kategorie</span>
+    </nav>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="conn-status">
+      <div class="conn-dot" id="conn-dot"></div>
+      <span id="conn-label">Brak połączenia</span>
+    </div>
+    <div class="mode-toggle">
+      <input type="checkbox" id="prod-toggle" class="toggle-input">
+      <label for="prod-toggle" class="toggle-label">
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </label>
+      <span class="mode-badge test" id="mode-badge">TRYB TESTOWY</span>
+    </div>
+  </div>
+</header>
+
+<!-- DRY RUN BANNER -->
+<div id="dry-run-banner">
+  TRYB TESTOWY — zmiany NIE są zapisywane do sklepu. Przełącz na Tryb Produkcyjny aby zapisywać.
+</div>
+
+<main>
+
+  <!-- ================================================================ -->
+  <!-- VIEW: SETUP -->
+  <!-- ================================================================ -->
+  <section id="view-setup" class="active">
+    <div class="card" style="max-width:540px;margin:40px auto;">
+      <h2 class="card-title">Konfiguracja połączenia</h2>
+      <p class="text-muted mb-16">Wprowadź dane dostępowe do Twojego sklepu WooCommerce. Klucze API wygenerujesz w: WooCommerce → Ustawienia → Zaawansowane → REST API.</p>
+
+      <div id="setup-alert"></div>
+
+      <div class="form-group">
+        <label for="cfg-url">Adres sklepu</label>
+        <input type="url" id="cfg-url" class="form-control" placeholder="https://twoj-sklep.pl">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cfg-ck">Consumer Key</label>
+          <input type="text" id="cfg-ck" class="form-control" placeholder="ck_...">
+        </div>
+        <div class="form-group">
+          <label for="cfg-cs">Consumer Secret</label>
+          <input type="password" id="cfg-cs" class="form-control" placeholder="cs_...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:normal;">
+          <input type="checkbox" id="cfg-ssl" checked> Weryfikacja SSL (odznacz tylko dla localhost/staging)
+        </label>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-save-config">Połącz ze sklepem</button>
+        <button class="btn btn-ghost" id="btn-skip-setup" style="display:none;">Anuluj</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- VIEW: CATEGORIES -->
+  <!-- ================================================================ -->
+  <section id="view-categories">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div>
+        <h2 style="margin:0;font-size:18px;">Kategorie produktów</h2>
+        <p class="text-muted text-small mt-8">Wybierz kategorię aby przeglądać i audytować produkty.</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-ghost btn-sm" id="btn-reload-categories">Odśwież</button>
+        <button class="btn btn-ghost btn-sm" id="btn-reconfigure">Zmień połączenie</button>
+      </div>
+    </div>
+
+    <div id="categories-loading" class="loading-block" style="display:none;">
+      <div class="spinner"></div>
+      <div>Pobieranie kategorii...</div>
+    </div>
+
+    <div id="category-grid" class="category-grid"></div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- VIEW: PRODUCTS -->
+  <!-- ================================================================ -->
+  <section id="view-products">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div>
+        <h2 style="margin:0;font-size:18px;" id="products-title">Produkty</h2>
+        <p class="text-muted text-small mt-8" id="products-subtitle"></p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-ghost btn-sm" id="btn-reload-products">Odśwież</button>
+        <button class="btn btn-ghost btn-sm" id="btn-export-dims" style="display:none;">Eksport wymiarów do BL</button>
+        <button class="btn btn-ghost btn-sm" id="btn-reorder-all">Napraw kolejność</button>
+        <button class="btn btn-primary btn-sm" id="btn-bulk-apply">Zastosuj wszystkie sugestie</button>
+      </div>
+    </div>
+
+    <div id="products-loading" class="loading-block" style="display:none;">
+      <div class="spinner"></div>
+      <div>Pobieranie produktów...</div>
+    </div>
+
+    <div id="products-stats" class="stats-row" style="display:none;"></div>
+
+    <div id="batch-edit-panel" style="display:none;"></div>
+
+    <div style="margin-bottom:12px;">
+      <input type="search" id="products-search" placeholder="Szukaj po nazwie lub SKU…"
+        style="width:100%;max-width:360px;padding:7px 12px;border:1px solid var(--border);border-radius:6px;font-size:14px;background:var(--surface);color:var(--text);">
+    </div>
+
+    <div class="card" style="padding:0;" id="products-card">
+      <div class="table-wrap">
+        <table id="products-table">
+          <thead>
+            <tr>
+              <th>Produkt</th>
+              <th>SKU</th>
+              <th>Status</th>
+              <th>Problemy</th>
+              <th>Akcje</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="products-pagination" class="pagination"></div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- VIEW: AUDIT (single product) -->
+  <!-- ================================================================ -->
+  <section id="view-audit">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div>
+        <h2 style="margin:0;font-size:18px;" id="audit-title">Audyt produktu</h2>
+        <p class="text-muted text-small mt-8" id="audit-subtitle"></p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-ghost btn-sm" id="btn-back-to-products">← Wstecz</button>
+        <button class="btn btn-ghost btn-sm" id="btn-open-woo" target="_blank">Otwórz w WooCommerce</button>
+        <button class="btn btn-primary" id="btn-save-product">Zapisz zmiany</button>
+      </div>
+    </div>
+
+    <div id="audit-alert"></div>
+
+    <!-- Schema parameters -->
+    <div class="card" style="padding:0;" id="audit-card">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-weight:600;">Parametry ze schematu</span>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" id="btn-apply-all-suggestions">Zastosuj wszystkie sugestie</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="border:none;border-radius:0;">
+        <table id="audit-table">
+          <thead>
+            <tr>
+              <th style="width:32px;"></th>
+              <th>Parametr</th>
+              <th>Obecna wartość</th>
+              <th>Sugerowana (edytowalna)</th>
+              <th>Akcja</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Other attributes (not in schema) -->
+    <div id="other-attrs-section" style="margin-top:12px;"></div>
+
+    <!-- Backups / rollback -->
+    <div class="card mt-16" id="backups-card" style="display:none;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <span class="card-title" style="margin:0;">Historia zapisów (Rollback)</span>
+      </div>
+      <div id="backups-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================================================================ -->
+<!-- MODAL: Bulk save confirm -->
+<!-- ================================================================ -->
+<div class="modal-overlay hidden" id="modal-bulk">
+  <div class="modal">
+    <div class="modal-header">Potwierdzenie zapisu masowego</div>
+    <div class="modal-body" id="modal-bulk-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btn-bulk-cancel">Anuluj</button>
+      <button class="btn btn-danger" id="btn-bulk-confirm">Potwierdź i zapisz</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Dry run payload -->
+<div class="modal-overlay hidden" id="modal-dryrun">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-header">Podgląd — co zostałoby wysłane do API</div>
+    <div class="modal-body">
+      <div class="alert alert-warning mb-16">
+        Tryb testowy aktywny. Poniżej JSON, który zostałby wysłany do WooCommerce API.
+      </div>
+      <pre class="payload-preview" id="dryrun-payload"></pre>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btn-dryrun-close">Zamknij</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Export dimensions result -->
+<div class="modal-overlay hidden" id="modal-export-dims">
+  <div class="modal" style="max-width:720px;">
+    <div class="modal-header">Eksport wymiarów do Baselinker</div>
+    <div class="modal-body" id="modal-export-dims-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btn-export-dims-close">Zamknij</button>
+      <button class="btn btn-primary" id="btn-export-dims-download">Pobierz CSV</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Bulk progress -->
+<div class="modal-overlay hidden" id="modal-progress">
+  <div class="modal">
+    <div class="modal-header" id="modal-progress-title">Zapisywanie produktów...</div>
+    <div class="modal-body">
+      <div class="progress-track"><div class="progress-fill" id="bulk-progress-fill"></div></div>
+      <p class="progress-label" id="bulk-progress-label">0 / 0</p>
+      <div id="bulk-progress-results" style="margin-top:16px;max-height:200px;overflow-y:auto;font-size:12px;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btn-progress-close" style="display:none;">Zamknij</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="/static/app.js"></script>
+</body>
+</html>
