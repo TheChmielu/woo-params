@@ -111,37 +111,6 @@ attributes:
     options: ["IP20", "IP44", "IP65", "IP67", "IP68"]
 ```
 
-## Bezpieczeństwo
-
-- `config.yaml` z API keys jest w `.gitignore` ✅
-- Backup JSON każdego produktu przed PUT (rollback w razie błędu)
-- WooCommerce REST API używa HTTPS + Basic Auth (`consumer_key:consumer_secret`)
-- Brak storage poza dyskiem lokalnym — żadne dane nie idą do chmury
-- `verify_ssl: true` w produkcji (false tylko dla dev z self-signed certyfikatem)
-
-## Instalacja
-
-```bash
-# 1. Sklonuj repo
-git clone https://github.com/TheChmielu/woo-params-tool.git
-cd woo-params-tool
-
-# 2. Virtualenv + zależności
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-# 3. Konfiguracja
-cp config.example.yaml config.yaml
-# uzupełnij URL sklepu, consumer_key, consumer_secret
-
-# 4. Uruchom
-./run.sh
-# lub: python app.py
-```
-
-WooCommerce REST API keys generujesz w **WP Admin → WooCommerce → Settings → Advanced → REST API**.
-
 ## Autor
 
 **Orbisnet Tomasz Chmielewski**
